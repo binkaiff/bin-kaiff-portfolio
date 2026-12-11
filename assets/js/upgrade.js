@@ -32,7 +32,7 @@ $$('.tech-track').forEach((track,i)=>{const originals=[...track.children];const 
 // Count up from 1 on initial homepage arrival; retain final values for reduced motion and history restoration.
 const counters=$$('.professional-stats [data-counter]');
 if(counters.length&&!reduced.matches&&performance.getEntriesByType('navigation')[0]?.type!=='back_forward'){
- const duration=600;
+ const duration=2000;
  counters.forEach(el=>{el.textContent='1';});
  let start=null;
  function countTick(now){if(start===null)start=now;const progress=Math.min(1,(now-start)/duration);counters.forEach(el=>{const n=Number(el.dataset.counter);el.textContent=String(Math.min(n,1+Math.floor(progress*(n-1)+1e-9)))+(progress===1?(el.dataset.counterSuffix||''):'');});if(progress<1)requestAnimationFrame(countTick);}
