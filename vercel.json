@@ -1,0 +1,120 @@
+{
+  "cleanUrls": false,
+  "redirects": [
+    {
+      "source": "/skills.html",
+      "destination": "/pages/skills.html",
+      "permanent": true
+    },
+    {
+      "source": "/ui.html",
+      "destination": "/pages/projects/ui-ux/index.html",
+      "permanent": true
+    },
+    {
+      "source": "/full.html",
+      "destination": "/pages/projects/technical/index.html",
+      "permanent": true
+    },
+    {
+      "source": "/work.html",
+      "destination": "/pages/projects/work-migration/index.html",
+      "permanent": true
+    },
+    {
+      "source": "/BinKaiff_Resume.pdf",
+      "destination": "/assets/documents/resume/BinKaiff_Resume.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/project-kyndkart-design.html",
+      "destination": "/pages/projects/ui-ux/kyndkart.html",
+      "permanent": true
+    },
+    {
+      "source": "/project-eventhub-design.html",
+      "destination": "/pages/projects/ui-ux/eventhub.html",
+      "permanent": true
+    },
+    {
+      "source": "/project-wastenot-design.html",
+      "destination": "/pages/projects/ui-ux/wastenot.html",
+      "permanent": true
+    },
+    {
+      "source": "/project-travel-design.html",
+      "destination": "/pages/projects/ui-ux/travel.html",
+      "permanent": true
+    },
+    {
+      "source": "/project-mentora-ai.html",
+      "destination": "/pages/projects/technical/mentora-ai.html",
+      "permanent": true
+    },
+    {
+      "source": "/project-fraud-detection.html",
+      "destination": "/pages/projects/technical/fraud-detection.html",
+      "permanent": true
+    },
+    {
+      "source": "/project-uta-system.html",
+      "destination": "/pages/projects/technical/uta-system.html",
+      "permanent": true
+    },
+    {
+      "source": "/project-uta-website.html",
+      "destination": "/pages/projects/technical/uta-website.html",
+      "permanent": true
+    },
+    {
+      "source": "/project-taskflow.html",
+      "destination": "/pages/projects/technical/taskflow.html",
+      "permanent": true
+    },
+    {
+      "source": "/project-react-calculator.html",
+      "destination": "/pages/projects/technical/react-calculator.html",
+      "permanent": true
+    },
+    {
+      "source": "/project-photo-gallery.html",
+      "destination": "/pages/projects/technical/photo-gallery.html",
+      "permanent": true
+    },
+    {
+      "source": "/project-general-management.html",
+      "destination": "/pages/projects/work-migration/general-management.html",
+      "permanent": true
+    },
+    {
+      "source": "/project-labour-migration-report.html",
+      "destination": "/pages/projects/work-migration/labour-migration-report.html",
+      "permanent": true
+    },
+    {
+      "source": "/project-labour-migration-research.html",
+      "destination": "/pages/projects/work-migration/labour-migration-research.html",
+      "permanent": true
+    },
+    {
+      "source": "/images/og-cover.webp",
+      "destination": "/assets/images/branding/og-cover.webp",
+      "permanent": true
+    },
+    {
+      "source": "/images/bk-favicon.png",
+      "destination": "/assets/images/branding/bk-favicon.png",
+      "permanent": true
+    },
+    {
+      "source": "/images/bk-logo.webp",
+      "destination": "/assets/images/branding/bk-logo.webp",
+      "permanent": true
+    },
+    {
+      "source": "/home.html",
+      "destination": "/",
+      "permanent": true
+    }
+  ]
+}
