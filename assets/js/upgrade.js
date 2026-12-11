@@ -32,11 +32,15 @@ $$('.tech-track').forEach((track,i)=>{const originals=[...track.children];const 
 // Count up from 1 on initial homepage arrival; retain final values for reduced motion and history restoration.
 const counters=$$('.professional-stats [data-counter]');
 if(counters.length&&!reduced.matches&&performance.getEntriesByType('navigation')[0]?.type!=='back_forward'){
- const duration=2500;
+ const duration=800;
  counters.forEach(el=>{el.textContent='1';});
  let start=null;
  function countTick(now){if(start===null)start=now;const progress=Math.min(1,(now-start)/duration);counters.forEach(el=>{const n=Number(el.dataset.counter);el.textContent=String(Math.min(n,1+Math.floor(progress*(n-1)+1e-9)))+(progress===1?(el.dataset.counterSuffix||''):'');});if(progress<1)requestAnimationFrame(countTick);}
- requestAnimationFrame(countTick);
+ if (root.classList.contains('bk-intro-active')) {
+    document.addEventListener('bk:intro-finished', () => requestAnimationFrame(countTick), { once: true });
+ } else {
+    requestAnimationFrame(countTick);
+ }
 }
 // Native full-screen dialog gallery, original files retained.
 const gallery=document.createElement('dialog');gallery.className='photo-gallery';gallery.setAttribute('aria-label','Photo gallery');gallery.innerHTML='<header class="photo-header"><span class="photo-count"></span><strong class="photo-title"></strong><button type="button" class="photo-close" aria-label="Close photo gallery">×</button></header><div class="photo-stage"><button type="button" class="photo-nav photo-prev" aria-label="Previous photo">‹</button><img class="photo-main" alt=""><button type="button" class="photo-nav photo-next" aria-label="Next photo">›</button></div><div class="photo-strip" aria-label="Photo thumbnails"></div>';document.body.append(gallery);let photos=[],index=0,origin=null,savedScroll=0,touchStart=0;
