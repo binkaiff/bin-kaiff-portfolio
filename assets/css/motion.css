@@ -56,8 +56,9 @@ html.restoring-position{scroll-behavior:auto!important}
 .experience-list {
   --logo: 44px;
   --row-pad: 32px;
-  --rail-x: 28px;
-  --gutter: 72px;
+  --rail-x: 12px;
+  --logo-left: 36px;
+  --gutter: 98px;
   --centre: calc(var(--row-pad) + var(--logo) / 2);
 }
 .experience-list .experience-row {
@@ -73,17 +74,17 @@ html.restoring-position{scroll-behavior:auto!important}
 }
 .experience-list .role-meta .company-logo {
   position: absolute;
-  left: calc(var(--rail-x) - var(--logo) / 2);
+  left: var(--logo-left);
   top: var(--row-pad);
   width: var(--logo);
   height: var(--logo);
   margin: 0;
   box-sizing: border-box;
-  transition: box-shadow .65s ease, border-color .65s ease;
+  transition: box-shadow .8s ease, border-color .8s ease;
 }
 .experience-list .is-current .company-logo {
   border-color: #dfc18b;
-  box-shadow: 0 0 0 3px #101010, 0 0 0 4px #c8ad7f, 0 0 20px #c8ad7f50;
+  box-shadow: 0 0 0 3px #101010, 0 0 0 4px #c8ad7f, 0 0 16px #c8ad7f40;
 }
 .experience-list .experience-row:not(:last-child)::before,
 .experience-list .experience-row:not(:last-child)::after {
@@ -92,8 +93,8 @@ html.restoring-position{scroll-behavior:auto!important}
   pointer-events: none;
   left: calc(var(--rail-x) - 1px);
   width: 2px;
-  top: calc(var(--centre) + var(--logo) / 2 + 9px);
-  bottom: calc(8px - var(--row-pad));
+  top: calc(var(--centre) + 9px);
+  bottom: calc(8px - var(--centre));
   background: #403b32;
   border-radius: 2px;
 }
@@ -102,12 +103,53 @@ html.restoring-position{scroll-behavior:auto!important}
   transform-origin: top;
   transform: scaleY(var(--progress, 0));
 }
+/* Share the row's coordinate system with the logo and progress line. */
+.experience-list .role-meta::before,
+.experience-list .role-meta::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  box-sizing: border-box;
+  top: var(--centre);
+  left: var(--rail-x);
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  border: 1px solid #d5b882;
+  z-index: 1;
+}
+.experience-list .role-meta::before {
+  width: 10px;
+  height: 10px;
+  background: #101010;
+  transition: background-color .42s ease;
+}
+.experience-list .is-reached .role-meta::before {
+  background: #d5b882;
+}
+.experience-list .role-meta::after {
+  width: 20px;
+  height: 20px;
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(.65);
+  transition: opacity .5s ease, transform .65s ease;
+}
+.experience-list .is-current .role-meta::after {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+}
 @media (max-width: 760px) {
-  .experience-list { --logo: 38px; --rail-x: 23px; --row-pad: 27px; --gutter: 57px; }
-  .experience-list .experience-row { grid-template-columns: minmax(0,1fr); }
+  .experience-list { --logo: 38px; --rail-x: 11px; --logo-left: 30px; --row-pad: 27px; --gutter: 80px; }
+  /* On phones only the heading needs space for the logo. */
+  .experience-list .experience-row {
+    grid-template-columns: minmax(0,1fr);
+    padding-left: 30px;
+  }
+  .experience-list .role-meta { padding-left: 50px; min-height: var(--logo); }
   .experience-list .role-content img { max-width: 100%; }
 }
 @media (prefers-reduced-motion: reduce), print {
+  .experience-list .role-meta::before { background: #d5b882; transition: none; }
+  .experience-list .role-meta::after { display: none; }
   .experience-list .role-meta .company-logo { transition: none; box-shadow: none; }
   .experience-list .experience-row:not(:last-child)::after { transform: none; }
 }
