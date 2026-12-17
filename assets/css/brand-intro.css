@@ -17,7 +17,7 @@ html.bk-intro-active #bk-intro {
     color: #F5F3EF;
     padding: 24px;
     opacity: 1;
-    transition: opacity 500ms ease;
+    transition: opacity var(--bk-exit, 400ms) ease;
 }
 
 .bk-intro-content {
@@ -27,6 +27,7 @@ html.bk-intro-active #bk-intro {
     align-items: center;
     text-align: center;
     opacity: 0;
+    perspective: 700px;
 }
 
 .bk-intro-logo {
@@ -70,74 +71,50 @@ html.bk-intro-active #bk-intro {
     text-transform: uppercase;
 }
 
-.bk-intro-running .bk-intro-content {
-    animation: bk-brand-reveal 900ms ease-out both;
+/* The logo and text approach the viewer, then dissolve into the homepage. */
+.bk-intro-running .bk-intro-content { opacity: 1; }
+.bk-intro-running .bk-intro-content > * {
+    animation: bk-depth 1120ms cubic-bezier(.35,.65,.2,1) backwards;
 }
-
+.bk-intro-running .bk-intro-name { animation-delay: 90ms; }
+.bk-intro-running .bk-intro-track { animation-delay: 140ms; }
+.bk-intro-running .bk-intro-caption { animation-delay: 180ms; }
 .bk-intro-running .bk-intro-fill {
-    animation: bk-brand-fill 2000ms 900ms linear both;
+    animation: bk-fill 1400ms 350ms ease-in-out both;
 }
-
-html.bk-intro-active.bk-intro-exit #bk-intro {
-    opacity: 0;
+html.bk-intro-active.bk-intro-exit #bk-intro { opacity: 0; }
+.bk-intro-exit .bk-intro-content {
+    animation: bk-depart var(--bk-exit, 400ms) ease-in both;
 }
-
-.bk-intro-active main,
-.bk-home-reveal main {
-    animation: none;
+@keyframes bk-depth {
+    from { opacity: 0; transform: translateZ(-1650px); filter: blur(9px); }
+    to { opacity: 1; transform: translateZ(0); filter: blur(0); }
 }
+@keyframes bk-fill { to { transform: scaleX(1); } }
+@keyframes bk-depart { to { transform: scale(1.18); filter: blur(3px); } }
 
-.bk-home-reveal .hero {
-    animation: bk-hero-reveal 650ms
-        cubic-bezier(.22, 1, .36, 1) both;
-}
-
-@keyframes bk-brand-reveal {
-    from {
-        opacity: 0;
-        transform: scale(.88);
-        filter: blur(8px);
+html .hero .portrait-wrap, html body main { animation: none; }
+@media screen and (prefers-reduced-motion: no-preference) {
+    html:not(.bk-intro-active) .header, .bk-home-reveal .header {
+        animation: bk-nav 520ms ease-out backwards;
     }
-
-    to {
-        opacity: 1;
-        transform: scale(1);
-        filter: blur(0);
+    html:not(.bk-intro-active) .hero .bk-line, .bk-home-reveal .hero .bk-line {
+        animation: bk-line-in 640ms cubic-bezier(.22,1,.36,1) backwards;
+        animation-delay: calc(100ms + var(--line-order) * 95ms);
     }
-}
-
-@keyframes bk-brand-fill {
-    from {
-        transform: scaleX(0);
+    html:not(.bk-intro-active) .hero .portrait-wrap, .bk-home-reveal .hero .portrait-wrap {
+        animation: bk-fade 780ms 160ms ease-out backwards;
     }
-
-    to {
-        transform: scaleX(1);
+    html:not(.bk-intro-active) .hero :is(.hero-intro,.actions,.professional-stats,.hero-note),
+    .bk-home-reveal .hero :is(.hero-intro,.actions,.professional-stats,.hero-note) {
+        animation: bk-fade 500ms 320ms ease-out backwards;
     }
 }
-
-@keyframes bk-hero-reveal {
-    from {
-        opacity: 0;
-        transform: translateY(16px);
-    }
-
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
+@keyframes bk-nav { from { opacity: 0; transform: translateY(-14px); } }
+@keyframes bk-line-in { from { opacity: 0; transform: translateY(.35em); } }
+@keyframes bk-fade { from { opacity: 0; } }
 
 @media (prefers-reduced-motion: reduce), print {
-    html.bk-intro-active {
-        overflow: visible;
-    }
-
-    html.bk-intro-active #bk-intro {
-        display: none;
-    }
-
-    .bk-home-reveal .hero {
-        animation: none;
-    }
+    html.bk-intro-active { overflow: visible; }
+    html.bk-intro-active #bk-intro { display: none; }
 }
