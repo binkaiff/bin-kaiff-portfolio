@@ -52,31 +52,64 @@ html.restoring-position{scroll-behavior:auto!important}
 @media(prefers-reduced-motion:reduce){.nav-links,.menu-toggle span,.button,.footer-social,.contact-form button,.project-tabs a,.project-actions a{transition:none!important}.menu-toggle[aria-expanded="true"] span,.button:active,.menu-toggle:active,.contact-form button:active,.footer-social:active,.project-tabs a:active,.project-actions a:active{transform:none}.contact-form button.is-sending::before{animation:none}}
 
 .hero-copy h1 .bk-line { display: block; }
+/* Logo centres stay aligned even when a description wraps onto more lines. */
+.experience-list {
+  --logo: 44px;
+  --row-pad: 32px;
+  --rail-x: 28px;
+  --gutter: 72px;
+  --centre: calc(var(--row-pad) + var(--logo) / 2);
+}
 .experience-list .experience-row {
   position: relative;
-  padding-inline-start: clamp(20px, 2.4vw, 32px);
+  padding: var(--row-pad) 0 var(--row-pad) var(--gutter);
+  border-top: 1px solid transparent;
+  background: linear-gradient(#303030,#303030) var(--gutter) top /
+    calc(100% - var(--gutter)) 1px no-repeat;
 }
-.experience-row::before, .experience-row::after {
+.experience-list .role-meta, .experience-list .role-content {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.experience-list .role-meta .company-logo {
+  position: absolute;
+  left: calc(var(--rail-x) - var(--logo) / 2);
+  top: var(--row-pad);
+  width: var(--logo);
+  height: var(--logo);
+  margin: 0;
+  box-sizing: border-box;
+  transition: box-shadow .65s ease, border-color .65s ease;
+}
+.experience-list .is-current .company-logo {
+  border-color: #dfc18b;
+  box-shadow: 0 0 0 3px #101010, 0 0 0 4px #c8ad7f, 0 0 20px #c8ad7f50;
+}
+.experience-list .experience-row:not(:last-child)::before,
+.experience-list .experience-row:not(:last-child)::after {
   content: "";
   position: absolute;
   pointer-events: none;
+  left: calc(var(--rail-x) - 1px);
+  width: 2px;
+  top: calc(var(--centre) + var(--logo) / 2 + 9px);
+  bottom: calc(8px - var(--row-pad));
+  background: #403b32;
+  border-radius: 2px;
 }
-.experience-row::before {
-  left: 5px;
-  top: 0;
-  bottom: 0;
-  width: 1px;
-  background: #68583e;
+.experience-list .experience-row:not(:last-child)::after {
+  background: linear-gradient(#b99a67,#e0c28d);
   transform-origin: top;
+  transform: scaleY(var(--progress, 0));
 }
-.experience-row::after {
-  top: 36px;
-  left: 1px;
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  background: var(--green);
-  box-shadow: 0 0 0 4px #101010;
+@media (max-width: 760px) {
+  .experience-list { --logo: 38px; --rail-x: 23px; --row-pad: 27px; --gutter: 57px; }
+  .experience-list .experience-row { grid-template-columns: minmax(0,1fr); }
+  .experience-list .role-content img { max-width: 100%; }
+}
+@media (prefers-reduced-motion: reduce), print {
+  .experience-list .role-meta .company-logo { transition: none; box-shadow: none; }
+  .experience-list .experience-row:not(:last-child)::after { transform: none; }
 }
 .site-footer .footer-socials {
   display: flex;
@@ -106,12 +139,6 @@ html.restoring-position{scroll-behavior:auto!important}
   border-color: var(--green);
 }
 .site-footer .footer-social:focus-visible { outline: 2px solid white; outline-offset: 4px; }
-@media (prefers-reduced-motion: no-preference) {
-  .experience-row.bk-timeline-in::before { animation: bk-draw 1.4s ease-out backwards; }
-  .experience-row.bk-timeline-in::after { animation: bk-dot .8s .2s ease-out backwards; }
-}
-@keyframes bk-draw { from { transform: scaleY(0); } }
-@keyframes bk-dot { from { transform: scale(.3); opacity: 0; } }
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   .button:hover:not(:active), .site-footer .footer-social:hover:not(:active) {
     transform: translateY(-3px);
