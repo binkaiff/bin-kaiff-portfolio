@@ -30,8 +30,8 @@
         );
     } catch (_) {}
 
-    const TOTAL_MS = 2200;
-    const EXIT_MS = 400;
+    const TOTAL_MS = 3800;
+    const EXIT_MS = 750;
     root.style.setProperty('--bk-exit', EXIT_MS + 'ms');
 
     let done = false;
