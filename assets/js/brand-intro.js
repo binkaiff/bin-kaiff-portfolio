@@ -30,9 +30,9 @@
         );
     } catch (_) {}
 
-    const REVEAL_MS = 900;
-    const LOADING_MS = 2000;
-    const EXIT_MS = 500;
+    const TOTAL_MS = 2200;
+    const EXIT_MS = 400;
+    root.style.setProperty('--bk-exit', EXIT_MS + 'ms');
 
     let done = false;
     let timers = [];
@@ -97,9 +97,8 @@
                 'bk-home-reveal'
             );
 
-            later(finish, EXIT_MS);
-
-        }, REVEAL_MS + LOADING_MS);
+        }, TOTAL_MS - EXIT_MS);
+        later(finish, TOTAL_MS);
     }
 
     if (document.readyState === 'loading') {
