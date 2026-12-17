@@ -50,3 +50,73 @@ html.restoring-position{scroll-behavior:auto!important}
 #form-status[data-state="success"]{color:#F5F3EF;background:#dcebaf10;border-color:#DCC49A}
 #form-status[data-state="error"]{color:#ffe7e1;background:#ffb9a810;border-color:#e7afa0}
 @media(prefers-reduced-motion:reduce){.nav-links,.menu-toggle span,.button,.footer-social,.contact-form button,.project-tabs a,.project-actions a{transition:none!important}.menu-toggle[aria-expanded="true"] span,.button:active,.menu-toggle:active,.contact-form button:active,.footer-social:active,.project-tabs a:active,.project-actions a:active{transform:none}.contact-form button.is-sending::before{animation:none}}
+
+.hero-copy h1 .bk-line { display: block; }
+.experience-list .experience-row {
+  position: relative;
+  padding-inline-start: clamp(20px, 2.4vw, 32px);
+}
+.experience-row::before, .experience-row::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+}
+.experience-row::before {
+  left: 5px;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: #68583e;
+  transform-origin: top;
+}
+.experience-row::after {
+  top: 36px;
+  left: 1px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--green);
+  box-shadow: 0 0 0 4px #101010;
+}
+.site-footer .footer-socials {
+  display: flex;
+  flex-flow: row nowrap;
+  gap: 12px;
+  width: auto;
+}
+.site-footer .footer-social {
+  box-sizing: border-box;
+  flex: 0 0 44px;
+  width: 44px;
+  height: 44px;
+  min-height: 44px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  border: 1px solid #68583e;
+  border-radius: 50%;
+  color: var(--green);
+  background: #101010;
+  transition: color .2s, background-color .2s, border-color .2s, transform .2s;
+}
+.footer-socials .footer-social span { display: none; }
+.site-footer .footer-social:is(:hover,:focus-visible,:active) {
+  background: var(--green);
+  color: #101010;
+  border-color: var(--green);
+}
+.site-footer .footer-social:focus-visible { outline: 2px solid white; outline-offset: 4px; }
+@media (prefers-reduced-motion: no-preference) {
+  .experience-row.bk-timeline-in::before { animation: bk-draw .75s ease-out backwards; }
+  .experience-row.bk-timeline-in::after { animation: bk-dot .4s .1s ease-out backwards; }
+}
+@keyframes bk-draw { from { transform: scaleY(0); } }
+@keyframes bk-dot { from { transform: scale(.3); opacity: 0; } }
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .button:hover:not(:active), .site-footer .footer-social:hover:not(:active) {
+    transform: translateY(-3px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .site-footer .footer-social, .button:hover { transform: none !important; }
+}
