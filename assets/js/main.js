@@ -131,10 +131,11 @@ if (form) {
       if (box.top + box.height / 2 <= marker) active = i;
     });
     rows.forEach((row, i) => {
+      row.classList.toggle('is-reached', reduced.matches || i <= active);
       row.classList.toggle('is-current', !reduced.matches && i === active);
       if (i === rows.length - 1) return;
-      const start = boxes[i].bottom + 9;
-      const end = boxes[i + 1].top - 9;
+      const start = boxes[i].top + boxes[i].height / 2 + 9;
+      const end = boxes[i + 1].top + boxes[i + 1].height / 2 - 9;
       const fill = Math.max(0, Math.min(1, (marker - start) / Math.max(1, end - start)));
       const value = reduced.matches ? '1' : fill.toFixed(4);
       if (row.style.getPropertyValue('--progress') !== value) {
