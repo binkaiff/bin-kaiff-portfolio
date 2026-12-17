@@ -94,7 +94,7 @@ if (form) {
       const animation = entry.target.animate(
         [{ opacity: 0.15, transform: timeline ? 'translateX(-12px)' : 'translateY(18px)' },
          { opacity: 1, transform: 'translateY(0)' }],
-        { duration: 560, delay: Math.min(order++ * 80, 240), easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'backwards' }
+        { duration: 1050, delay: Math.min(order++ * 150, 450), easing: 'cubic-bezier(0.28, 0.7, 0.32, 1)', fill: 'backwards' }
       );
       running.add(animation);
       const done = () => running.delete(animation);
