@@ -56,6 +56,27 @@ if (form) {
   });
 }
 
+// Preserve the author’s line breaks and the italic emphasis in the headline.
+(() => {
+  const title = document.querySelector('.hero-copy h1');
+  if (!title || !title.querySelector('br')) return;
+  const lines = document.createDocumentFragment();
+  let row = document.createElement('span');
+  let order = 0;
+  const appendLine = () => {
+    row.className = 'bk-line';
+    row.style.setProperty('--line-order', order++);
+    lines.append(row);
+    row = document.createElement('span');
+  };
+  for (const node of Array.from(title.childNodes)) {
+    if (node.nodeName === 'BR') appendLine();
+    else row.append(node);
+  }
+  appendLine();
+  title.replaceChildren(lines);
+})();
+
 /* Subtle, once-only entrance animations. Content stays visible if unsupported. */
 (() => {
   const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -68,10 +89,12 @@ if (form) {
       if (!entry.isIntersecting) return;
       observer.unobserve(entry.target);
       if (preference.matches) return;
+      const timeline = entry.target.matches('.experience-row');
+      if (timeline) entry.target.classList.add('bk-timeline-in');
       const animation = entry.target.animate(
-        [{ opacity: 0.6, transform: 'translateY(18px)' },
+        [{ opacity: 0.15, transform: timeline ? 'translateX(-12px)' : 'translateY(18px)' },
          { opacity: 1, transform: 'translateY(0)' }],
-        { duration: 420, delay: Math.min(order++ * 80, 240), easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'backwards' }
+        { duration: 560, delay: Math.min(order++ * 80, 240), easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'backwards' }
       );
       running.add(animation);
       const done = () => running.delete(animation);
@@ -79,7 +102,7 @@ if (form) {
       animation.addEventListener('cancel', done, { once: true });
     });
   }, { threshold: 0.08 });
-  document.querySelectorAll('.section-heading, .split > div, .skill-card, .experience-row, .education-card, .project-card, .document-card, .cta-band, .contact-grid > div')
+  document.querySelectorAll('.section-heading, .split > div, .skill-card, .experience-row, .education-card, .project-card, .showcase-card:not([data-clone]), .document-card, .cta-band, .contact-grid > div')
     .forEach(element => observer.observe(element));
   preference.addEventListener('change', event => {
     if (event.matches) {
