@@ -7,16 +7,48 @@ const shareUrl=()=>location.protocol==='file:'?($('link[rel=canonical]')?.href||
 const updateShare=()=>{const u=encodeURIComponent(shareUrl()),t=encodeURIComponent(document.title);const a=$$('a',dock);a[0].href='https://www.linkedin.com/sharing/share-offsite/?url='+u;a[1].href='https://twitter.com/intent/tweet?url='+u+'&text='+t;a[2].href='https://www.facebook.com/sharer/sharer.php?u='+u};updateShare();window.addEventListener('hashchange',updateShare);
 let toastTimer;function toast(msg){$('.share-toast')?.remove();const el=document.createElement('div');el.className='share-toast';el.setAttribute('role','status');el.textContent=msg;document.body.append(el);clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.remove(),2200)}
 $('button',dock).addEventListener('click',async()=>{let ok=false;try{await navigator.clipboard.writeText(shareUrl());ok=true}catch{const t=document.createElement('textarea');t.value=shareUrl();t.style.position='fixed';t.style.opacity='0';document.body.append(t);t.select();try{ok=document.execCommand('copy')}catch{}t.remove()}toast(ok?'Page link copied':'Unable to copy link — use the address bar')});
-let frame=false;function update(){frame=false;const range=root.scrollHeight-innerHeight;const p=range>0?Math.max(0,Math.min(100,Math.round(scrollY/range*100))):0;$('.header')?.classList.toggle('is-floating',scrollY>35);const show=range>80&&scrollY>80&&!root.classList.contains('viewer-open');dock.classList.toggle('visible',show);dock.inert=!show;$('.share-ring strong',dock).textContent=p+'%';$('.share-ring',dock).setAttribute('aria-valuenow',p);$('.share-ring .value',dock).style.strokeDashoffset=113.097*(1-p/100);const toc=$$('.detail-toc a');let current=toc[0];for(const a of toc){const sec=document.getElementById(a.hash.slice(1));if(sec&&sec.getBoundingClientRect().top<160)current=a}toc.forEach(a=>a.classList.toggle('active',a===current));}
+const progressLine=document.createElement('div');
+progressLine.className='bk-reading-line';
+progressLine.setAttribute('aria-hidden','true');
+document.body.append(progressLine);
+let frame=false;function update(){frame=false;const range=root.scrollHeight-innerHeight;
+progressLine.style.transform='scaleX('+(range>0 ? Math.min(1,Math.max(0,scrollY/range)) : 0)+')';
+const p=range>0?Math.max(0,Math.min(100,Math.round(scrollY/range*100))):0;$('.header')?.classList.toggle('is-floating',scrollY>35);const show=range>80&&scrollY>80&&!root.classList.contains('viewer-open');dock.classList.toggle('visible',show);dock.inert=!show;$('.share-ring strong',dock).textContent=p+'%';$('.share-ring',dock).setAttribute('aria-valuenow',p);$('.share-ring .value',dock).style.strokeDashoffset=113.097*(1-p/100);const toc=$$('.detail-toc a');let current=toc[0];for(const a of toc){const sec=document.getElementById(a.hash.slice(1));if(sec&&sec.getBoundingClientRect().top<160)current=a}toc.forEach(a=>a.classList.toggle('active',a===current));}
 const schedule=()=>{if(!frame){frame=true;requestAnimationFrame(update)}};addEventListener('scroll',schedule,{passive:true});addEventListener('resize',schedule);addEventListener('load',schedule);update();
-// Intentional 1.2-second forward transition, not a network measurement.
-const TRANSITION_MS=1200;
+// Use the browser's native page crossfade where available.
+const TRANSITION_MS=320;
 const loader=document.createElement('div');loader.className='nav-loading';loader.setAttribute('aria-hidden','true');loader.innerHTML='<div class="loader-center" role="status" aria-label="Opening page"><div class="pulsing-loader" aria-hidden="true"><span></span><span></span><span></span></div></div>';document.body.append(loader);let navTimer=0,navStarted=false;
 function resetLoader(){clearTimeout(navTimer);loader.classList.remove('active');loader.setAttribute('aria-hidden','true');navStarted=false}
 function startLoader(url){if(navStarted)return;navStarted=true;loader.classList.add('active');loader.setAttribute('aria-hidden','false');navTimer=setTimeout(()=>{if(navStarted)location.assign(url)},TRANSITION_MS)}
 // Only genuine internal page changes; preserve hashes, downloads, external links and document dialogs.
-document.addEventListener('click',e=>{if(e.defaultPrevented||e.button!==0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;const a=e.target.closest('a[href]');if(!a||a.hasAttribute('data-document-viewer')||a.hasAttribute('download')||a.target&&a.target!=='_self')return;if(a.matches('.breadcrumb,.back-to-portfolio,[data-no-loader]')||/^(?:[←‹↩]\s*)?(?:back(?:\s|$)|return to\s)/i.test(a.textContent.trim()))return;const u=new URL(a.href,location.href);if(u.origin!==location.origin||u.protocol!==location.protocol||u.pathname===location.pathname||!(/\.html$/i.test(u.pathname)||u.pathname.endsWith('/')))return;e.preventDefault();if(!navStarted)startLoader(u.href)});
+document.addEventListener('click',e=>{if(reduced.matches||'onpageswap' in window||e.defaultPrevented||e.button!==0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;const a=e.target.closest('a[href]');if(!a||a.hasAttribute('data-document-viewer')||a.hasAttribute('download')||a.target&&a.target!=='_self')return;if(a.matches('.breadcrumb,.back-to-portfolio,[data-no-loader]')||/^(?:[←‹↩]\s*)?(?:back(?:\s|$)|return to\s)/i.test(a.textContent.trim()))return;const u=new URL(a.href,location.href);if(u.origin!==location.origin||u.protocol!==location.protocol||u.pathname===location.pathname||!(/\.html$/i.test(u.pathname)||u.pathname.endsWith('/')))return;e.preventDefault();if(!navStarted)startLoader(u.href)});
 addEventListener('pagehide',resetLoader);addEventListener('pageshow',()=>{resetLoader();schedule()});
+// Short summaries from the existing case studies. Add before duplicating cards.
+const summaries = {
+  'mentora-ai': 'Turn study notes into revision material and practice sessions.',
+  'uta-system': 'Manage candidate records, accounts and invoices in one place.',
+  'fraud-detection': 'Check receipts for duplicates and explain flagged transactions.',
+  'uta-website': 'A responsive recruitment website with an online enquiry form.',
+  'photo-gallery': 'Filter photos in a responsive JavaScript gallery.',
+  'taskflow': 'Sort and filter tasks saved in the browser.',
+  'react-calculator': 'A React calculator built with reusable components.',
+  'kyndkart': 'Find surplus food and track the impact of sharing it.',
+  'eventhub': 'Review events, attendance and registrations in one dashboard.',
+  'wastenot': 'Share surplus food and follow each donation.',
+  'travel': 'Discover destinations and plan trips on iPhone.',
+  'general-management': 'Coursework on management and labour migration.',
+  'labour-migration-research': 'Research on labour migration at UTA Manpower Service.',
+  'labour-migration-report': 'A report on recruitment agencies and labour migration.'
+};
+$$('.showcase-link').forEach(link => {
+  const key = link.pathname.split('/').pop().replace(/\.html$/, '');
+  const art = $('.showcase-image',link);
+  if (!art || !summaries[key]) return;
+  const panel = document.createElement('span');
+  panel.className = 'bk-summary';
+  panel.textContent = summaries[key];
+  art.append(panel);
+});
 // Continuous project tracks with native horizontal scrolling and a keyboard-accessible pause.
 $$('[data-marquee="projects"]').forEach(track=>{const cards=$$('.showcase-card',track);if(!cards.length)return;const controls=track.previousElementSibling;const toggle=$('.marquee-toggle',controls);let paused=false,hover=false,focus=false,touch=false,last=0,visible=true,loop=0,offset=track.scrollLeft,manualUntil=0,raf=0;
 const clones=cards.map(c=>{const n=c.cloneNode(true);n.removeAttribute('id');n.dataset.clone='true';n.setAttribute('aria-hidden','true');$$('[id]',n).forEach(el=>el.removeAttribute('id'));$$('a',n).forEach(a=>{a.tabIndex=-1;a.removeAttribute('data-restore-scroll')});track.append(n);return n});
@@ -61,9 +93,29 @@ if (stats && !reduced.matches && performance.getEntriesByType('navigation')[0]?.
   } else observeStats();
 }
 // Native full-screen dialog gallery, original files retained.
-const gallery=document.createElement('dialog');gallery.className='photo-gallery';gallery.setAttribute('aria-label','Photo gallery');gallery.innerHTML='<header class="photo-header"><span class="photo-count"></span><strong class="photo-title"></strong><button type="button" class="photo-close" aria-label="Close photo gallery">×</button></header><div class="photo-stage"><button type="button" class="photo-nav photo-prev" aria-label="Previous photo">‹</button><img class="photo-main" alt=""><button type="button" class="photo-nav photo-next" aria-label="Next photo">›</button></div><div class="photo-strip" aria-label="Photo thumbnails"></div>';document.body.append(gallery);let photos=[],index=0,origin=null,savedScroll=0,touchStart=0;
-function renderPhoto(){const p=photos[index];if(!p)return;const img=$('.photo-main',gallery);img.src=p.dataset.photo;img.alt=p.dataset.caption||'Project image';$('.photo-title',gallery).textContent=p.dataset.caption||'Photo';$('.photo-count',gallery).textContent=String(index+1).padStart(2,'0')+' / '+String(photos.length).padStart(2,'0');$$('.photo-strip button',gallery).forEach((b,i)=>{b.classList.toggle('active',i===index);b.setAttribute('aria-current',i===index?'true':'false')});$('.photo-prev',gallery).disabled=photos.length<2;$('.photo-next',gallery).disabled=photos.length<2}
+const gallery=document.createElement('dialog');gallery.className='photo-gallery';gallery.setAttribute('aria-label','Photo gallery');gallery.innerHTML='<header class="photo-header"><span class="photo-count"></span><strong class="photo-title"></strong><button type="button" class="photo-close" aria-label="Close photo gallery">×</button></header><div class="photo-stage"><button type="button" class="photo-nav photo-prev" aria-label="Previous photo">‹</button><div class="bk-photo-window" tabindex="0" role="region" aria-label="Photo. Use plus or minus to zoom and arrow keys to pan."><img class="photo-main" alt=""></div><button type="button" class="bk-zoom" aria-pressed="false">Zoom 2×</button><button type="button" class="photo-nav photo-next" aria-label="Next photo">›</button></div><div class="photo-strip" aria-label="Photo thumbnails"></div>';document.body.append(gallery);let photos=[],index=0,origin=null,savedScroll=0,touchStart=0;
+const viewport=$('.bk-photo-window', gallery);
+const zoomButton=$('.bk-zoom', gallery);
+const photo=$('.photo-main', gallery);
+function zoomPhoto(on) {
+  viewport.classList.toggle('is-zoomed',on);
+  zoomButton.setAttribute('aria-pressed',String(on));
+  zoomButton.textContent=on?'Fit image':'Zoom 2×';
+  viewport.scrollLeft=(viewport.scrollWidth-viewport.clientWidth)/2;
+  viewport.scrollTop=(viewport.scrollHeight-viewport.clientHeight)/2;
+}
+zoomButton.addEventListener('click',()=>zoomPhoto(!viewport.classList.contains('is-zoomed')));
+photo.addEventListener('click',()=>zoomPhoto(!viewport.classList.contains('is-zoomed')));
+gallery.addEventListener('keydown',e=>{
+  if(e.ctrlKey||e.metaKey||e.altKey)return;
+  if(['+','=','-','0'].includes(e.key)){
+    e.preventDefault();
+    zoomPhoto(e.key==='+'||e.key==='=');
+    viewport.focus({preventScroll:true});
+  }
+});
+function renderPhoto(){zoomPhoto(false);const p=photos[index];if(!p)return;const img=$('.photo-main',gallery);img.src=p.dataset.photo;img.alt=p.dataset.caption||'Project image';$('.photo-title',gallery).textContent=p.dataset.caption||'Photo';$('.photo-count',gallery).textContent=String(index+1).padStart(2,'0')+' / '+String(photos.length).padStart(2,'0');$$('.photo-strip button',gallery).forEach((b,i)=>{b.classList.toggle('active',i===index);b.setAttribute('aria-current',i===index?'true':'false')});$('.photo-prev',gallery).disabled=photos.length<2;$('.photo-next',gallery).disabled=photos.length<2}
 function openGallery(trigger,id){photos=$$('[data-gallery]').filter(p=>p.dataset.gallery===id);if(!photos.length)return;origin=trigger;index=Math.max(0,photos.indexOf(trigger));savedScroll=scrollY;$('.photo-strip',gallery).replaceChildren();photos.forEach((p,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label','View photo '+(i+1));const img=document.createElement('img');img.src=$('img',p)?.src||p.dataset.photo;img.alt='';b.append(img);b.addEventListener('click',()=>{index=i;renderPhoto()});$('.photo-strip',gallery).append(b)});root.classList.add('viewer-open');gallery.showModal();renderPhoto();schedule()}
 function closeGallery(){gallery.close();root.classList.remove('viewer-open');scrollTo({top:savedScroll,behavior:'instant'});origin?.focus({preventScroll:true});schedule()}function stepPhoto(n){if(photos.length){index=(index+n+photos.length)%photos.length;renderPhoto()}}
-$$('[data-gallery]').forEach(b=>b.addEventListener('click',()=>openGallery(b,b.dataset.gallery)));$$('[data-open-gallery]').forEach(b=>b.addEventListener('click',()=>openGallery(b,b.dataset.openGallery)));$('.photo-close',gallery).addEventListener('click',closeGallery);$('.photo-prev',gallery).addEventListener('click',()=>stepPhoto(-1));$('.photo-next',gallery).addEventListener('click',()=>stepPhoto(1));gallery.addEventListener('cancel',e=>{e.preventDefault();closeGallery()});gallery.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')stepPhoto(-1);if(e.key==='ArrowRight')stepPhoto(1)});$('.photo-stage',gallery).addEventListener('touchstart',e=>touchStart=e.changedTouches[0].clientX,{passive:true});$('.photo-stage',gallery).addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-touchStart;if(Math.abs(dx)>45)stepPhoto(dx>0?-1:1)},{passive:true});$('.photo-stage',gallery).addEventListener('click',e=>{if(e.target===$('.photo-stage',gallery))closeGallery()});
+$$('[data-gallery]').forEach(b=>b.addEventListener('click',()=>openGallery(b,b.dataset.gallery)));$$('[data-open-gallery]').forEach(b=>b.addEventListener('click',()=>openGallery(b,b.dataset.openGallery)));$('.photo-close',gallery).addEventListener('click',closeGallery);$('.photo-prev',gallery).addEventListener('click',()=>stepPhoto(-1));$('.photo-next',gallery).addEventListener('click',()=>stepPhoto(1));gallery.addEventListener('cancel',e=>{e.preventDefault();closeGallery()});gallery.addEventListener('keydown',e=>{if(viewport.classList.contains('is-zoomed'))return;if(e.key==='ArrowLeft')stepPhoto(-1);if(e.key==='ArrowRight')stepPhoto(1)});$('.photo-stage',gallery).addEventListener('touchstart',e=>touchStart=e.changedTouches[0].clientX,{passive:true});$('.photo-stage',gallery).addEventListener('touchend',e=>{if(viewport.classList.contains('is-zoomed'))return;const dx=e.changedTouches[0].clientX-touchStart;if(Math.abs(dx)>45)stepPhoto(dx>0?-1:1)},{passive:true});$('.photo-stage',gallery).addEventListener('click',e=>{if(e.target===$('.photo-stage',gallery))closeGallery()});
 })();
