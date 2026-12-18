@@ -15,15 +15,23 @@ let frame=false;function update(){frame=false;const range=root.scrollHeight-inne
 progressLine.style.transform='scaleX('+(range>0 ? Math.min(1,Math.max(0,scrollY/range)) : 0)+')';
 const p=range>0?Math.max(0,Math.min(100,Math.round(scrollY/range*100))):0;$('.header')?.classList.toggle('is-floating',scrollY>35);const show=range>80&&scrollY>80&&!root.classList.contains('viewer-open');dock.classList.toggle('visible',show);dock.inert=!show;$('.share-ring strong',dock).textContent=p+'%';$('.share-ring',dock).setAttribute('aria-valuenow',p);$('.share-ring .value',dock).style.strokeDashoffset=113.097*(1-p/100);const toc=$$('.detail-toc a');let current=toc[0];for(const a of toc){const sec=document.getElementById(a.hash.slice(1));if(sec&&sec.getBoundingClientRect().top<160)current=a}toc.forEach(a=>a.classList.toggle('active',a===current));}
 const schedule=()=>{if(!frame){frame=true;requestAnimationFrame(update)}};addEventListener('scroll',schedule,{passive:true});addEventListener('resize',schedule);addEventListener('load',schedule);update();
-// Show the three-dot loader on forward navigation.
+// Show the three-dot loader only for the three How I can help cards.
 const TRANSITION_MS=1200;
 const loader=document.createElement('div');loader.className='nav-loading';loader.setAttribute('aria-hidden','true');loader.innerHTML='<div class="loader-center" role="status" aria-label="Opening page"><div class="pulsing-loader" aria-hidden="true"><span></span><span></span><span></span></div></div>';document.body.append(loader);let navTimer=0,navStarted=false;
 function resetLoader(){clearTimeout(navTimer);loader.classList.remove('active');loader.setAttribute('aria-hidden','true');navStarted=false}
 function startLoader(url){if(navStarted)return;navStarted=true;loader.classList.add('active');loader.setAttribute('aria-hidden','false');navTimer=setTimeout(()=>{if(navStarted)location.assign(url)},reduced.matches ? 250 : TRANSITION_MS)}
-// Only genuine internal page changes; preserve hashes, downloads, external links and document dialogs.
-document.addEventListener('click',e=>{if(e.defaultPrevented||e.button!==0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;const a=e.target.closest('a[href]');if(!a||a.hasAttribute('data-document-viewer')||a.hasAttribute('download')||a.target&&a.target!=='_self')return;if(a.matches('.breadcrumb,.back-to-portfolio,[data-no-loader]')||/^(?:[←‹↩]\s*)?(?:back(?:\s|$)|return to\s)/i.test(a.textContent.trim()))return;const u=new URL(a.href,location.href);if(u.origin!==location.origin||u.protocol!==location.protocol||u.pathname===location.pathname||!(/\.html$/i.test(u.pathname)||u.pathname.endsWith('/')))return;e.preventDefault();
-  if (e.detail > 0 && a.matches('.category-card-link')) a.blur();
-  if (!navStarted) startLoader(u.href)});
+document.querySelector('#what-i-do')?.addEventListener('click', e => {
+  if (e.defaultPrevented || e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+  const a = e.target.closest('.visual-skill-card a.category-card-link[href]');
+  if (!a || a.matches('[data-document-viewer], [download], [data-no-loader]') ||
+      (a.target && a.target !== '_self')) return;
+  const u = new URL(a.href, location.href);
+  if (u.origin !== location.origin || u.protocol !== location.protocol ||
+      !/\/pages\/projects\/(ui-ux|technical|work-migration)\/(index\.html)?$/i.test(u.pathname)) return;
+  e.preventDefault();
+  if (e.detail > 0) a.blur();
+  if (!navStarted) startLoader(u.href);
+});
 addEventListener('pagehide',resetLoader);addEventListener('pageshow', () => {
   resetLoader();
   const focused = document.activeElement;
