@@ -1720,29 +1720,63 @@ html {
   transition: transform .3s ease;
 }
 
-#what-i-do .visual-skill-card:hover,#what-i-do .visual-skill-card:focus-within {
+/* Keep keyboard focus visible without retaining a pointer selection. */
+#what-i-do .visual-skill-card:hover {
+  border-color: #383838;
+  transform: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  #what-i-do .visual-skill-card:hover {
+    border-color: #c8ad7f;
+    box-shadow: 0 14px 32px #0006;
+    transform: translateY(-4px);
+  }
+
+  #what-i-do .visual-skill-card:hover .skill-cover img {
+    transform: scale(1.045);
+  }
+
+  #what-i-do .category-card-link:hover .category-cta {
+    background: #171717;
+    border-color: #c8ad7f66;
+    color: #dcc49a;
+  }
+
+  #what-i-do .category-card-link:hover .category-cta-icon {
+    left: calc(100% - 37px);
+    background: #c8ad7f;
+    color: #101010;
+  }
+
+  #what-i-do .category-card-link:hover .category-cta-label {
+    transform: translateX(-12px);
+  }
+}
+
+#what-i-do .visual-skill-card:has(.category-card-link:focus-visible) {
   border-color: #c8ad7f;
   box-shadow: 0 14px 32px #0006;
   transform: translateY(-4px);
 }
 
-#what-i-do .visual-skill-card:hover .skill-cover img,#what-i-do .visual-skill-card:focus-within .skill-cover img {
+#what-i-do .visual-skill-card:has(.category-card-link:focus-visible) .skill-cover img {
   transform: scale(1.045);
 }
 
-#what-i-do .category-card-link:hover .category-cta,#what-i-do .category-card-link:focus-visible .category-cta {
+#what-i-do .category-card-link:focus-visible .category-cta {
   background: #171717;
   border-color: #c8ad7f66;
   color: #dcc49a;
 }
 
-#what-i-do .category-card-link:hover .category-cta-icon,#what-i-do .category-card-link:focus-visible .category-cta-icon {
+#what-i-do .category-card-link:focus-visible .category-cta-icon {
   left: calc(100% - 37px);
   background: #c8ad7f;
   color: #101010;
 }
 
-#what-i-do .category-card-link:hover .category-cta-label,#what-i-do .category-card-link:focus-visible .category-cta-label {
+#what-i-do .category-card-link:focus-visible .category-cta-label {
   transform: translateX(-12px);
 }
 
