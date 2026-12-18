@@ -145,24 +145,15 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible 
   z-index: 45;
 }
 
-/* Keep navigation aligned with the page while scrolling. */
-
+/* Wide navigation with a compact floating state. */
 .header {
-  --nav-motion: 240ms cubic-bezier(.645,.045,.355,1);
-  top: 0;
+  --nav-motion: 280ms cubic-bezier(.22, 1, .36, 1);
+  top: max(14px, env(safe-area-inset-top, 0px));
   height: 88px;
   background: transparent;
   border: 0;
   pointer-events: none;
   z-index: 40;
-}
-
-.header::before {
-  content: "";
-  position: absolute;
-  inset: 0 0 -16px;
-  background: linear-gradient(var(--paper) 0%, #101010f7 65%, transparent);
-  pointer-events: none;
 }
 
 .header .nav {
@@ -171,27 +162,70 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible 
   max-width: 1180px;
   min-height: 76px;
   padding: 0;
-  background: transparent;
-  border: 0;
-  transition: transform var(--nav-motion);
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: #101010f2;
+  transition: max-width var(--nav-motion), min-height var(--nav-motion),
+    padding-inline var(--nav-motion), background-color 180ms ease,
+    border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.header .nav::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -1px;
+  height: 1px;
+  background: var(--line);
+  pointer-events: none;
+  transition: opacity 120ms ease;
 }
 
 .header.is-floating .nav {
-  transform: translateY(-6px);
+  max-width: 1000px;
+  min-height: 58px;
+  padding-inline: 16px;
+  background: #222;
+  border-color: #444;
+  box-shadow: 0 12px 32px #0006;
+}
+
+.header.is-floating .nav::after {
+  opacity: 0;
 }
 
 .header .brand-logo {
-  transition: transform var(--nav-motion);
-  transform-origin: left center;
+  transition: width var(--nav-motion), height var(--nav-motion);
 }
 
 .header.is-floating .brand-logo {
-  transform: scale(.92);
+  width: 58px;
+  height: 36px;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .header.is-floating .nav, .header.is-floating .brand-logo {
-    transform: none;
+.header .nav-contact {
+  transition: padding var(--nav-motion), background-color 150ms ease;
+}
+
+.header.is-floating .nav-contact {
+  padding: 8px 17px;
+}
+
+@media (max-width: 1000px) {
+  .header.is-floating .nav {
+    padding-inline: 12px;
+  }
+}
+
+@media (max-width: 760px) {
+  .header.is-floating .nav {
+    min-height: 56px;
+  }
+  .header.is-floating .brand-logo {
+    width: 50px;
+    height: 32px;
+  }
+  .header .menu-toggle {
+    min-height: 40px;
   }
 }
 
@@ -1214,7 +1248,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible 
 @media(max-width:760px) {
   .header {
     height: 73px;
-    top: env(safe-area-inset-top,0px);
+    top: max(12px, env(safe-area-inset-top, 0px));
   }
   .header .nav {
     min-height: 61px;
