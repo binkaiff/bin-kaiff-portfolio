@@ -1924,6 +1924,7 @@ html.pointer-return .showcase-link:focus,html.pointer-return a[data-restore-scro
 }
 
 .bk-reading-line {
+  display: none;
   position: fixed;
   inset: 0 0 auto;
   z-index: 49;
