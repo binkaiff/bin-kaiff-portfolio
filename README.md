@@ -1,22 +1,43 @@
-# Bin Kaiff Portfolio — Final (V8, reorganized)
+# Bin Kaiff | Software Engineering & UI/UX Design
 
-Static HTML, CSS and JavaScript. No framework, dependency installation or build step required.
+[View portfolio](https://bin-kaiff-portfolio.vercel.app/) · [Professional experience](https://bin-kaiff-portfolio.vercel.app/#experience) · [Contact](https://bin-kaiff-portfolio.vercel.app/#contact)
 
-## Open locally
-Extract the ZIP, open `index.html`, or run `python3 -m http.server 8000` from this folder and visit http://localhost:8000. VS Code Live Server also works. Relative links support direct file opening, including nested pages.
+I’m Thanzeel Abdullah Bin Kaiff, a software engineer and UI/UX designer. This portfolio brings together my software projects, interface designs and research on labour migration.
 
-## Structure
-- `index.html`: homepage.
-- `pages/skills.html`: technologies.
-- `pages/projects/{ui-ux,technical,work-migration}/`: category index pages and individual case studies.
-- `assets/css/`: existing styles; `assets/js/`: existing behaviour, including 1.2-second pulsing forward loader in `upgrade.js` and no loader on Back links.
-- `assets/images/`: branding, profile, category covers, original project artwork, experience assets, technologies, document previews and optimized images.
-- `assets/documents/`: résumé, letters, certificates and research PDFs.
-- `docs/`: historical update notes and exact file migration map.
+## Selected work
 
-Document previews resolve from the script URL, not the current page. Original media is retained; some project images are also reused in experience galleries rather than duplicated. The previous transition script remains archived in `assets/js/` but is not loaded by V8 pages.
+| Area | What you’ll find |
+| --- | --- |
+| [Software engineering](https://bin-kaiff-portfolio.vercel.app/pages/projects/technical/index.html) | Web applications, developer tools and business software |
+| [UI/UX design](https://bin-kaiff-portfolio.vercel.app/pages/projects/ui-ux/index.html) | Mobile interfaces, dashboards and user flows |
+| [Management and labour migration](https://bin-kaiff-portfolio.vercel.app/pages/projects/work-migration/index.html) | Research and case studies on recruitment and management |
 
-## Deploy on Vercel
-Select this folder as project root; use the Other/static preset, no build command, and serve the root (not `pages/` or `assets/`). `vercel.json` includes permanent redirects for previous page URLs, the résumé and commonly shared branding URLs. Sitemap and canonical/OG paths retain the existing production domain. Update them if the domain changes.
+## Run locally
 
-External links and contact endpoint are unchanged. Review the original documents for personal details before publishing. No document has been redacted or modified by this restructuring.
+The site uses HTML, CSS and JavaScript. You can open `index.html` directly or start a local server with Python 3.
+
+```bash
+git clone https://github.com/binkaiff/bin-kaiff-portfolio.git
+cd bin-kaiff-portfolio
+python3 -m http.server 8000 --bind 127.0.0.1
+```
+
+Open [the local portfolio](http://127.0.0.1:8000/). No dependency installation or build step is required.
+
+## Repository guide
+
+| Path | Contents |
+| --- | --- |
+| [index.html](index.html) | Profile, featured work, experience, education and contact form |
+| [pages/projects/](pages/projects/) | Project collections and individual case studies |
+| [pages/skills.html](pages/skills.html) | Tools and technologies |
+| [assets/css/](assets/css/) | Layout, responsive styles and animations |
+| [assets/js/](assets/js/) | Navigation, galleries, document previews and form handling |
+| [assets/images/](assets/images/) | Branding, project artwork, photographs and preview images |
+| [assets/documents/](assets/documents/) | Résumé, certificates, letters and research papers |
+
+## Deployment
+
+Vercel serves the site from the repository root. Select the **Other** preset and leave the build command empty. [vercel.json](vercel.json) preserves redirects for older links.
+
+Before publishing, review public documents for personal information and confirm the contact form destination. If the domain changes, update the sitemap, canonical links and social preview URLs.
